@@ -25,9 +25,26 @@ namespace phoenix_prototype
         {
             if (regionMap != null)
             {
+                // TODO: 2026-11-28 - this is a temporary solution. Remove later and replace with
+                // something more efficient
                 regionMap.Clear();
                 regionMap.Add("all", "0");
                 regionMap.Add("london", "1");
+                regionMap.Add("south east", "2");
+                regionMap.Add("south west", "3");
+                regionMap.Add("west midlands", "4");
+                regionMap.Add("north west", "5");
+                regionMap.Add("north east", "6");
+                regionMap.Add("yorkshire & the humber", "7");
+                regionMap.Add("east midlands", "8");
+                regionMap.Add("east of england (anglia)", "9");
+                regionMap.Add("scotland", "10");
+                regionMap.Add("wales", "11");
+                regionMap.Add("northern island", "12");
+                regionMap.Add("channel islands", "14");
+
+
+
             }
         }
 

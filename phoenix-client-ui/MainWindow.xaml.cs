@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using phoenix_prototype.config;
+using phoenix_prototype.tools;
 using System.CodeDom;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -159,6 +160,13 @@ namespace phoenix_prototype
             TelephoneNumberSearch telephoneNumberSearchDialog = new TelephoneNumberSearch();
             telephoneNumberSearchDialog.Owner = this;
             telephoneNumberSearchDialog.ShowDialog();
+        }
+
+        private void UsernameSearch_Click(object sender, RoutedEventArgs e)
+        {
+            UsernameSearch usernameSearchDialog = new UsernameSearch();
+            usernameSearchDialog.Owner = this;
+            usernameSearchDialog.ShowDialog();
         }
 
         private void LoadMarketData_LondonRegion_Click(object sender, RoutedEventArgs e)

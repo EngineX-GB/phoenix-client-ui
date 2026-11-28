@@ -1,6 +1,8 @@
-﻿using System;
+﻿using phoenix_prototype.tools;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,6 +23,8 @@ namespace phoenix_prototype
     /// </summary>
     public partial class TelephoneNumberSearch : Window
     {
+
+
         public TelephoneNumberSearch()
         {
             InitializeComponent();
@@ -52,5 +56,37 @@ namespace phoenix_prototype
             DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref borderColor, sizeof(int));
         }
 
+
+        private async void SearchButton_Click(object sender, RoutedEventArgs e)
+        {
+            runSearch();
+        }
+
+        private async void TelephoneSearchTextBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                runSearch();
+            }
+        }
+
+        public async void runSearch()
+        {
+            ToolsController toolsController = new ToolsController();
+            try
+            {
+                if (TxtTelephoneNumber.Text != null && !TxtTelephoneNumber.Text.Equals(""))
+                {
+                    StatusText.Text = "Searching...";
+                    List<TelephoneNumberSearchResult> telephoneNumberSearchResults = await toolsController.QueryTelephoneNumberSearch(TxtTelephoneNumber.Text);
+                    DataGridTelephoneNumberSearch.ItemsSource = telephoneNumberSearchResults;
+                    StatusText.Text = telephoneNumberSearchResults.Count + " result(s) found.";
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                StatusText.Text = "An error has occured whilst searching for results : " + ex.Message;
+            }
+        }
     }
 }
