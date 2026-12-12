@@ -1,4 +1,5 @@
-﻿using System;
+﻿using phoenix_prototype.model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -21,6 +22,9 @@ namespace phoenix_prototype.tools
     /// </summary>
     public partial class AddOverride : Window
     {
+
+        private SelectedUser User;
+
         public AddOverride()
         {
             InitializeComponent();
@@ -51,5 +55,37 @@ namespace phoenix_prototype.tools
             DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref borderColor, sizeof(int));
         }
 
+
+        private void FindUser_Click(object sender, RoutedEventArgs e)
+        {
+            var findUserDialog = new FindUser(txUsername.Text);
+            findUserDialog.Owner = this;
+            bool? result = findUserDialog.ShowDialog();
+            if (result == true)
+            {
+                this.User = findUserDialog.selectedUser;
+                txUsername.Text = findUserDialog.selectedUser.Name + " (" + findUserDialog.selectedUser.UserId + ")";
+            }
+        }
+
+        private async void AddOverride_Click(object sender, RoutedEventArgs e)
+        {
+            ToolsController toolsController = new ToolsController();
+            if (this.User != null && this.User.UserId != null && txProperty.Text != null && txValue.Text != null)
+            {
+                try
+                {
+                    string userId = this.User.UserId;
+                    string property = txProperty.Text;
+                    string value = txValue.Text;
+                    await toolsController.AddOverride(userId, property, value);
+                    DialogResult = true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Cannot add the override : " + ex.Message);
+                } 
+            }
+        }
     }
 }

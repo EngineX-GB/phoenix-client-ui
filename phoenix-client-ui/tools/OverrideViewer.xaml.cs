@@ -69,8 +69,20 @@ namespace phoenix_prototype.tools
         private async void AddOverride_Click(object sender, RoutedEventArgs e)
         {
             var addOverrideDialog = new AddOverride();
-            addOverrideDialog.ShowDialog();
+            
             addOverrideDialog.Owner = this;
+            bool? result = addOverrideDialog.ShowDialog();
+            if (result == true)
+            {
+                // refresh the list (which should contain the new override if it was added
+                // successfully
+                LoadAllOverrides(sender, e);
+            }
+        }
+
+        private async void RefreshOverrideList_Click(object sender, RoutedEventArgs e)
+        {
+            LoadAllOverrides(sender, e);
         }
     }
 }

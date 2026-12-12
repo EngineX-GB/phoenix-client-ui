@@ -74,7 +74,7 @@ namespace phoenix_prototype.tools
                 if (TxtUsername.Text != null && !TxtUsername.Text.Equals(""))
                 {
                     StatusText.Text = "Searching...";
-                    List<UsernameSearchResult> usernameSearchResults = await toolsController.QueryUsernameSearch(TxtUsername.Text);
+                    List<UsernameSearchResult> usernameSearchResults = await toolsController.QueryUsernameSearch(TxtUsername.Text, true);
                     DataGridUsernameSearch.ItemsSource = usernameSearchResults;
                     StatusText.Text = usernameSearchResults.Count + " result(s) found.";
                 }

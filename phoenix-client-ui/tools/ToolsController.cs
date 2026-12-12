@@ -1,8 +1,10 @@
 ﻿using Microsoft.VisualBasic;
+using phoenix_prototype.model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -31,12 +33,12 @@ namespace phoenix_prototype.tools
            ?? new List<TelephoneNumberSearchResult>();
         }
 
-        public async Task<List<UsernameSearchResult>> QueryUsernameSearch(string usernameString)
+        public async Task<List<UsernameSearchResult>> QueryUsernameSearch(string usernameString, bool includeHistory)
         {
             if (string.IsNullOrWhiteSpace(usernameString))
                 return null;
             string url = "http://localhost:9081/tools/search/username?searchQuery="
-                         + Uri.EscapeDataString(usernameString) + "&includeHistory=true";
+                         + Uri.EscapeDataString(usernameString) + "&includeHistory=" + includeHistory.ToString();
             HttpResponseMessage response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
             string result = await response.Content.ReadAsStringAsync();
@@ -59,6 +61,18 @@ namespace phoenix_prototype.tools
                 PropertyNameCaseInsensitive = true
             };
             return JsonSerializer.Deserialize<List<OverrideEntry>>(result, options) ?? new List<OverrideEntry>();
+        }
+
+        public async Task AddOverride(string userId, string propertyName, string value)
+        {
+            string url = "http://localhost:9081/override/add";
+            var overrideDataRequest = new OverrideDataRequest();
+            overrideDataRequest.data = new OverrideData();
+            overrideDataRequest.userId = userId;
+            overrideDataRequest.data.name = propertyName;
+            overrideDataRequest.data.value = value;
+            HttpResponseMessage response = await httpClient.PostAsJsonAsync(url, overrideDataRequest);
+            response.EnsureSuccessStatusCode();
         }
 
     }

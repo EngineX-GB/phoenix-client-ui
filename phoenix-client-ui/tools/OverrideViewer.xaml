@@ -199,7 +199,8 @@
                     Background="#333"
                     Foreground="White"
                     BorderBrush="#555"
-                    Margin="10,0,10,5"/>
+                    Margin="10,0,10,5"
+                    Click="RefreshOverrideList_Click"/>
 
         </StackPanel>
     </Grid>
