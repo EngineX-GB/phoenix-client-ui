@@ -249,6 +249,8 @@
             <MenuItem Header="Tools">
                 <MenuItem Header="Search Telephone Number" Click="TelephoneNumberSearch_Click" />
                 <MenuItem Header="Search Username" Click="UsernameSearch_Click" />
+                <Separator />
+                <MenuItem Header="Manage Overrides" Click="ViewOverrides_Click"/>
             </MenuItem>
 
             

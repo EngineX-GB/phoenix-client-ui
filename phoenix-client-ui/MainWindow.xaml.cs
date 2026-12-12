@@ -337,6 +337,13 @@ namespace phoenix_prototype
             marketLoadRegionDialog.ShowDialog();
         }
 
+        public void ViewOverrides_Click(object sender, RoutedEventArgs e)
+        {
+            var overrideViewer = new OverrideViewer();
+            overrideViewer.Owner = this;
+            overrideViewer.ShowDialog();
+        }
+
         public void ImportLayoutDialog_Click(object sender, RoutedEventArgs e)
         {
             var importLayoutFileDialog = new OpenFileDialog
