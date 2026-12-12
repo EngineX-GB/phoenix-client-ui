@@ -179,6 +179,7 @@
                     Background="#333"
                     Foreground="White"
                     BorderBrush="#555"
+                    Click="AddOverride_Click"
                     />
 
             <Button Content="Edit"

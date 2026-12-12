@@ -65,5 +65,12 @@ namespace phoenix_prototype.tools
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private async void AddOverride_Click(object sender, RoutedEventArgs e)
+        {
+            var addOverrideDialog = new AddOverride();
+            addOverrideDialog.ShowDialog();
+            addOverrideDialog.Owner = this;
+        }
     }
 }
