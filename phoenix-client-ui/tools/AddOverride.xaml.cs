@@ -55,8 +55,7 @@ namespace phoenix_prototype.tools
             DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref borderColor, sizeof(int));
         }
 
-
-        private void FindUser_Click(object sender, RoutedEventArgs e)
+        private void FindUser()
         {
             var findUserDialog = new FindUser(txUsername.Text);
             findUserDialog.Owner = this;
@@ -66,6 +65,19 @@ namespace phoenix_prototype.tools
                 this.User = findUserDialog.selectedUser;
                 txUsername.Text = findUserDialog.selectedUser.Name + " (" + findUserDialog.selectedUser.UserId + ")";
             }
+        }
+
+        private void FindUser_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && txUsername.Text != null && txUsername.Text != "")
+            {
+                FindUser();
+            }
+        }
+
+        private void FindUser_Click(object sender, RoutedEventArgs e)
+        {
+            FindUser();
         }
 
         private async void AddOverride_Click(object sender, RoutedEventArgs e)

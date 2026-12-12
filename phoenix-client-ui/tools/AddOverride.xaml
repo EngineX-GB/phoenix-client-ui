@@ -12,7 +12,7 @@
         WindowStartupLocation="CenterScreen"
         WindowStyle="ThreeDBorderWindow"
         ResizeMode="NoResize"
-        Title="AddOverride" Height="300" Width="600">
+        Title="Add Override" Height="300" Width="600">
 
 
     <Window.Resources>
@@ -100,7 +100,8 @@
                  Height="26"
                  VerticalContentAlignment="Center"
                  Margin="0,0,5,0"
-                     Style="{StaticResource WatermarkTextBox}" Tag="Enter Username or click to search..." />
+                 Style="{StaticResource WatermarkTextBox}" Tag="Enter Username or click to search..." 
+                 KeyDown="FindUser_KeyDown"/>
 
             <Button Content="🔍"
                 Grid.Column="1"

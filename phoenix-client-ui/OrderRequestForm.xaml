@@ -7,11 +7,12 @@
         xmlns:local="clr-namespace:phoenix_prototype"
         mc:Ignorable="d"
         Background="#111111"
-        Title="Order Entry" Height="550" Width="530"
+        Title="New Order" Height="550" Width="650"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="ToolWindow"
-        BorderThickness="1"
+        ResizeMode="NoResize"
+        BorderThickness="3"
+        WindowStyle="ThreeDBorderWindow"
         BorderBrush="#444">
 
     <Window.Resources>

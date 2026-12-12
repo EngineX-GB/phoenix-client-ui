@@ -80,6 +80,19 @@ namespace phoenix_prototype.tools
             }
         }
 
+        private async void DeleteOverride_Click(object sender, RoutedEventArgs args)
+        {
+            ToolsController toolsController = new ToolsController();
+            var selectedRow = DataGridAllOverrides.SelectedItem as OverrideEntry;
+            if (selectedRow != null && selectedRow.UserId != null && selectedRow.PropertyName != null) { }
+            {
+                string userId = selectedRow.UserId;
+                string propertyName = selectedRow.PropertyName;
+                await toolsController.DeleteOverride(userId, propertyName);
+                LoadAllOverrides(sender, args);
+            }
+        }
+
         private async void RefreshOverrideList_Click(object sender, RoutedEventArgs e)
         {
             LoadAllOverrides(sender, e);

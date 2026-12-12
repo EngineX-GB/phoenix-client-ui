@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:phoenix_prototype.tools"
         xmlns:primitives="clr-namespace:System.Windows.Controls.Primitives;assembly=PresentationFramework"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         BorderThickness="3"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterScreen"

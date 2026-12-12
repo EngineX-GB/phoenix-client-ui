@@ -413,9 +413,11 @@
                         Click="IngestionPingButton_Click"/>
                 <Button Content="Stats" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowStatsButton_Click" IsEnabled="True"/>
                 <Button Content="Adjust" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowAdjustTestButton_Click" IsEnabled="True"/>
-         
-                
-                
+                <Button Content="👤" Style="{StaticResource DarkButton}" ToolTip="Search Username" Click="UsernameSearch_Click"/>
+                <Button Content="☎" Style="{StaticResource DarkButton}" ToolTip="Search Telephone Number" Click="TelephoneNumberSearch_Click"/>
+                <Button Content="☷" Style="{StaticResource DarkButton}" ToolTip="Manage Overrides" Click="ViewOverrides_Click"/>
+
+
             </StackPanel>
         </Border>
 

@@ -75,5 +75,12 @@ namespace phoenix_prototype.tools
             response.EnsureSuccessStatusCode();
         }
 
+        public async Task DeleteOverride(string userid, string propertyName)
+        {
+            string url = "http://localhost:9081/override/remove?userId=" + userid  + "&field=" + propertyName;
+            HttpResponseMessage response = await httpClient.DeleteAsync(url);
+            response.EnsureSuccessStatusCode();
+        }
+
     }
 }
