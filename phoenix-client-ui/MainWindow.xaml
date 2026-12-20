@@ -238,12 +238,15 @@
                 <MenuItem Header="Load Assets For All Regions" Click="LoadMarketData_AllRegions_Click" IsEnabled="False"/>
                 <MenuItem Header="Load Preview Data"/>
                 <Separator />
-                <MenuItem Header="Load Ratings"/>
-                <MenuItem Header="Load Service Reports"/>
+                <MenuItem Header="Load Ratings For Today"/>
+                <MenuItem Header="Load Ratings By User"/>
+                <MenuItem Header="Load Service Reports For Today" Click="OpenGenericLoadDialog_Click"/>
+                <MenuItem Header="Load Service Reports By User"/>
             </MenuItem>
 
             <MenuItem Header="Analytics">
-                <MenuItem Header="Refresh Analytics Data" />
+                <MenuItem Header="Refresh Analytics Data" Click="RefreshAllAnalyticsData_Click" />
+                <MenuItem Header="Refresh for given Asset(s)" IsEnabled="False" />
             </MenuItem>
 
             <MenuItem Header="Tools">
@@ -251,6 +254,7 @@
                 <MenuItem Header="Search Username" Click="UsernameSearch_Click" />
                 <Separator />
                 <MenuItem Header="Manage Overrides" Click="ViewOverrides_Click"/>
+                <MenuItem Header="Asset Viewer" IsEnabled="False"/>
             </MenuItem>
 
             
@@ -411,12 +415,16 @@
                         Foreground="{Binding IngestionStatusColor}" 
                         IsEnabled="True"
                         Click="IngestionPingButton_Click"/>
+                <Button Name="btnSafeMode" Content="S-Mode" Style="{StaticResource DarkStatusButton}" ToolTip="Enable or disable Safe-Mode"
+                        Foreground="{Binding IngestionStatusColor}" 
+                        IsEnabled="True"
+                        Click="ToggleSafeMode_Click"/>
                 <Button Content="Stats" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowStatsButton_Click" IsEnabled="True"/>
                 <Button Content="Adjust" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowAdjustTestButton_Click" IsEnabled="True"/>
                 <Button Content="👤" Style="{StaticResource DarkButton}" ToolTip="Search Username" Click="UsernameSearch_Click"/>
                 <Button Content="☎" Style="{StaticResource DarkButton}" ToolTip="Search Telephone Number" Click="TelephoneNumberSearch_Click"/>
                 <Button Content="☷" Style="{StaticResource DarkButton}" ToolTip="Manage Overrides" Click="ViewOverrides_Click"/>
-
+                <Button Content="[A]" Style="{StaticResource DarkButton}" ToolTip="Asset Viewer"/>
 
             </StackPanel>
         </Border>

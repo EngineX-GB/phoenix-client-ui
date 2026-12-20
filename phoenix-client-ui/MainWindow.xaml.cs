@@ -1,5 +1,7 @@
 ﻿using Microsoft.Win32;
+using phoenix_prototype.analytics;
 using phoenix_prototype.config;
+using phoenix_prototype.loader;
 using phoenix_prototype.tools;
 using System.CodeDom;
 using System.Collections.ObjectModel;
@@ -41,6 +43,8 @@ namespace phoenix_prototype
 
         // market controller for loading regions
         private MarketLoadController marketLoadController = new MarketLoadController();
+
+        private AnalyticsController analyticsController = new AnalyticsController();
 
         private Rect _restoreBounds;
 
@@ -329,6 +333,44 @@ namespace phoenix_prototype
             emailAccountDialog.ShowDialog();
         }
 
+        public void OpenGenericLoadDialog_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.ServiceReports);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+
+        public async void RefreshAllAnalyticsData_Click(object sender, RoutedEventArgs e)
+        {
+            // show the dialog for testing purposes
+            var dialog = new AnalyticsProgressDialog();
+            dialog.Owner = this;
+            try
+            {
+                dialog.Show();
+                await analyticsController.RefreshAllAnalytics();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error refreshing analytics: {ex.Message}",
+                    "Analytics Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                // Always close the dialog, even if the REST call fails
+                dialog.Close();
+            }
+
+        }
+
+        public void ToggleSafeMode_Click(object sender, RoutedEventArgs e)
+        {
+            //TODO: Program this 2026-12-17
+        }
 
         public void MarketLoadRegionDialog_Click(object sender, RoutedEventArgs e)
         {
