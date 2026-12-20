@@ -26,7 +26,7 @@ namespace phoenix_prototype.loader
     {
         public ObservableCollection<SelectedUser> SelectedUserEntries { get; set; } = new ObservableCollection<SelectedUser>();
 
-        private SelectedUser User;
+        private SelectedUser? User;
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(
@@ -67,6 +67,17 @@ namespace phoenix_prototype.loader
             
         }
 
+        private void RemoveSelectedUserFromList_Click(object sender, RoutedEventArgs e)
+        {
+            if (userIdListView.SelectedItems.Count > 0)
+            {
+                if (userIdListView.SelectedItem is SelectedUser selectedUser)
+                {
+                    SelectedUserEntries.Remove(selectedUser);
+                }
+            }
+        }
+
         private void FindUser()
         {
             var findUserDialog = new FindUser(txUsername.Text);
@@ -75,7 +86,11 @@ namespace phoenix_prototype.loader
             if (result == true)
             {
                 this.User = findUserDialog.selectedUser;
-                txUsername.Text = findUserDialog.selectedUser.Name + " (" + findUserDialog.selectedUser.UserId + ")";
+                if (this.User != null)
+                {
+                    SelectedUserEntries.Insert(0, this.User);
+                    txUsername.Text = "";
+                }
             }
         }
 

@@ -94,19 +94,20 @@
                 BorderBrush="#555"
                 Click="FindUser_Click"/>
 
-            <Button Content="✚"
+            <Button Content="✖"
                 Grid.Column="2"
                 Width="30"
                 Height="26"
                 Background="DodgerBlue"
                 Foreground="White"
                 BorderBrush="#555"
+                Click="RemoveSelectedUserFromList_Click"
                 />
 
         </Grid>
 
         <!-- A Data grid would have been here, but we want to experiment with a list view. -->
-        <ListView Name="notificationsListView" ItemsSource="{Binding selectedUserEntries}"
+        <ListView Name="userIdListView" ItemsSource="{Binding SelectedUserEntries}"
                   Background="#1A1A1A"
                   Foreground="White"
                   FontSize="10"
@@ -143,10 +144,7 @@
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding Timestamp}" Margin="3,1,1,1"/>
-                        <TextBlock Text="{Binding Operation}" Margin="5,1,1,1"/>
-                        <TextBlock Text="{Binding Status}" Margin="5,1,1,1"/>
-                        <TextBlock Text="{Binding Detail}" Margin="5,1,1,1"/>
+                        <TextBlock Text="{Binding Name}" Margin="3,1,1,1"/>
                     </StackPanel>
                 </DataTemplate>
             </ListView.ItemTemplate>
