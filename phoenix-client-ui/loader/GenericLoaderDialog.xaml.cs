@@ -26,7 +26,11 @@ namespace phoenix_prototype.loader
     {
         public ObservableCollection<SelectedUser> SelectedUserEntries { get; set; } = new ObservableCollection<SelectedUser>();
 
+        private RatingsLoadController ratingsLoadController = new RatingsLoadController();
+
         private SelectedUser? User;
+
+        private LoaderType loaderType;
 
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(
@@ -59,12 +63,18 @@ namespace phoenix_prototype.loader
             InitializeComponent();
             if (loaderType == LoaderType.ServiceReports) {
                 this.Title = "Load Service Reports";
-            } else
+            }
+            else if (loaderType == LoaderType.Feedback)
+            {
+                this.Title = "Load Feedback";
+            }
+            else
             {
                 this.Title = "Load";
+                IsGlobalCheckBox.Visibility = Visibility.Hidden;
             }
             DataContext = this;
-            
+            this.loaderType = loaderType;
         }
 
         private void RemoveSelectedUserFromList_Click(object sender, RoutedEventArgs e)
@@ -105,6 +115,30 @@ namespace phoenix_prototype.loader
         private void FindUser_Click(object sender, RoutedEventArgs e)
         {
             FindUser();
+        }
+
+        private void Load_Click(object sender, RoutedEventArgs e)
+        {
+            // get the list of all the SelectedUser objects from the observable collection
+            // then for each object, get the user Id and pass it through to the ratings controller
+
+            List<string> userIds = SelectedUserEntries.Select(u => u.UserId).ToList();
+            bool fetchAllData = false;
+            
+            if (IsGlobalCheckBox.IsChecked == true)
+            {
+                fetchAllData = true;
+            }
+            
+            if (this.loaderType == LoaderType.ServiceReports)
+            {
+                ratingsLoadController.LoadServiceReportData(userIds, fetchAllData);
+            } 
+            else if (this.loaderType == LoaderType.Feedback)
+            {
+                ratingsLoadController.LoadFeedbackData(userIds, fetchAllData);
+            }
+            this.Close();
         }
     }
 }

@@ -15,20 +15,27 @@ namespace phoenix_prototype
     {
         public RatingsLoadController() { }
 
+        private enum RatingType { Feedback, ServiceReport };
+
         public bool LoadFeedbackData(List<string> userIdList, bool fetchAllRatings)
         {
-            submitDataLoad(userIdList, fetchAllRatings);
+            submitDataLoad(userIdList, fetchAllRatings, RatingType.Feedback);
             return true;
         }
 
 
-        private async Task submitDataLoad(List<string> userIdList, bool fetchAllRatings)
+        public bool LoadServiceReportData(List<string> userIdList, bool fetchAllRatings)
+        {
+            submitDataLoad(userIdList, fetchAllRatings, RatingType.ServiceReport);
+            return true;
+        }
+
+        private async Task submitDataLoad(List<string> userIdList, bool fetchAllRatings, RatingType ratingType)
         {
             // make the call to the client service to load the region
             string ratingsEndpoint = fetchAllRatings ? "all" : "recent";
-            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/feedback/load/" + ratingsEndpoint;
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + ResolveUriPath(ratingType) + ratingsEndpoint;
             using var client = new HttpClient();
-
 
             var json = JsonSerializer.Serialize(userIdList);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -39,6 +46,15 @@ namespace phoenix_prototype
                 MessageBox.Show("An error occurred when requesting the data load: \n" + response.Content, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+        }
+
+        private string ResolveUriPath(RatingType ratingType)
+        {
+            if (ratingType == RatingType.Feedback)
+            {
+                return "/feedback/load/";
+            }
+            return "/servicereport/load/";
         }
 
     }

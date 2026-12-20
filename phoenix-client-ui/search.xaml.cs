@@ -274,7 +274,6 @@ namespace phoenix_prototype
             // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
             // up to date ratings data (first recent page of ratings)
 
-
             List<string> userIdList = new List<string>();
             var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
             foreach (var user in selectedUsers)
@@ -286,8 +285,48 @@ namespace phoenix_prototype
             {
                 ratingsLoadController.LoadFeedbackData(userIdList, true);
             }
+        }
+
+
+        // service reports
+
+        private void FetchRecentServiceReport_Click(object sender, RoutedEventArgs e)
+        {
+            // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
+            // up to date servicereport data (first recent page of ratings)
+
+
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+
+            if (userIdList.Count > 0)
+            {
+                ratingsLoadController.LoadServiceReportData(userIdList, false);
+            }
 
         }
+
+        private void FetchAllServiceReport_Click(object sender, RoutedEventArgs e)
+        {
+            // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
+            // up to date servicereport data (first recent page of ratings)
+
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+            if (userIdList.Count > 0)
+            {
+                ratingsLoadController.LoadServiceReportData(userIdList, true);
+            }
+        }
+
 
 
         private void LockButton_Click(object sender, RoutedEventArgs e)

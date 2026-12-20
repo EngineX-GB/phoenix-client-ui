@@ -12,7 +12,7 @@
         WindowStartupLocation="CenterScreen"
         WindowStyle="ThreeDBorderWindow"
         ResizeMode="NoResize"
-        Title="Load" Height="300" Width="600">
+        Title="Load" Height="340" Width="600">
 
 
 
@@ -62,6 +62,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="150"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -151,7 +152,10 @@
         </ListView>
 
 
-
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0,5,0,5" Name="GlobalStackPanel">
+            <CheckBox Name="IsGlobalCheckBox" Content="Fetch All Data" Foreground="LightGray"/>
+        </StackPanel>
+        
 
         <Grid Grid.Row="3" Grid.Column="1" Margin="0,15,0,0">
 
@@ -166,7 +170,7 @@
                 Background="#333"
                 Foreground="White"
                 BorderBrush="#555"
-                />
+                Click="Load_Click"/>
 
                 <Button Content="Cancel"
                 Width="80"

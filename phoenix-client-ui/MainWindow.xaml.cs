@@ -333,9 +333,16 @@ namespace phoenix_prototype
             emailAccountDialog.ShowDialog();
         }
 
-        public void OpenGenericLoadDialog_Click(object sender, RoutedEventArgs e)
+        public void OpenGenericLoadDialog_ServiceReports_Click(object sender, RoutedEventArgs e)
         {
             var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.ServiceReports);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+        public void OpenGenericLoadDialog_Ratings_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.Feedback);
             loadServiceReportsDialog.ShowDialog();
             loadServiceReportsDialog.Owner = this;
         }
