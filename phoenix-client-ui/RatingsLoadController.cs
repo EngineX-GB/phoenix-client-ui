@@ -48,6 +48,41 @@ namespace phoenix_prototype
             }
         }
 
+        public async Task submitTodaysServiceReportsLoad()
+        {
+           await submitDataLoad(RatingType.ServiceReport);
+        }
+
+        public async Task submitTodaysRatingsReportsLoad()
+        {
+            await submitDataLoad(RatingType.Feedback);
+        }
+
+
+
+        /* This is for submitting daily loads for ratings and service reports.*/
+        private async Task submitDataLoad(RatingType ratingType)
+        {
+            string relativeUri;
+
+            if (ratingType == RatingType.ServiceReport)
+            {
+                relativeUri = "servicereportsv2";
+            } else
+            {
+                relativeUri = "feedbackv2";
+            }
+            
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/market/load/ratings?ratingType=" + relativeUri;
+            using var client = new HttpClient();
+            var response = await client.PostAsync(url, null);
+            if (response.StatusCode != System.Net.HttpStatusCode.Created)
+            {
+                MessageBox.Show("An error occurred when requesting the data load: \n" + response.Content, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+        }
+
         private string ResolveUriPath(RatingType ratingType)
         {
             if (ratingType == RatingType.Feedback)

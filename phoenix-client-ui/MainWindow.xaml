@@ -238,9 +238,9 @@
                 <MenuItem Header="Load Assets For All Regions" Click="LoadMarketData_AllRegions_Click" IsEnabled="False"/>
                 <MenuItem Header="Load Preview Data"/>
                 <Separator />
-                <MenuItem Header="Load Ratings For Today" IsEnabled="false"/>
+                <MenuItem Header="Load Ratings For Today" Click="LoadRatingsForToday_Click"/>
                 <MenuItem Header="Load Ratings By User" Click="OpenGenericLoadDialog_Ratings_Click"/>
-                <MenuItem Header="Load Service Reports For Today" IsEnabled="False"/>
+                <MenuItem Header="Load Service Reports For Today" Click="LoadServiceReportsForToday_Click"/>
                 <MenuItem Header="Load Service Reports By User" Click="OpenGenericLoadDialog_ServiceReports_Click"/>
             </MenuItem>
 

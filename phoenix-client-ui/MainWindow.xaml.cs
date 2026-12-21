@@ -46,6 +46,8 @@ namespace phoenix_prototype
 
         private AnalyticsController analyticsController = new AnalyticsController();
 
+        private RatingsLoadController ratingsLoadController = new RatingsLoadController();
+
         private Rect _restoreBounds;
 
         private bool _lockAttachedWindows;
@@ -188,6 +190,21 @@ namespace phoenix_prototype
             }
         }
 
+        private void LoadRatingsForToday_Click(object sender, RoutedEventArgs args)
+        {
+            if (this.ratingsLoadController != null)
+            {
+                ratingsLoadController.submitTodaysRatingsReportsLoad();
+            }
+        }
+
+        private void LoadServiceReportsForToday_Click(object sender, RoutedEventArgs args)
+        {
+            if (this.ratingsLoadController != null)
+            {
+                ratingsLoadController.submitTodaysServiceReportsLoad();
+            }
+        }
 
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e) {
             if (e.LeftButton == MouseButtonState.Pressed)
