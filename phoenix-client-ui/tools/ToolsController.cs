@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualBasic;
+using phoenix_prototype.config;
 using phoenix_prototype.model;
 using System;
 using System.Collections.Generic;
@@ -20,7 +21,7 @@ namespace phoenix_prototype.tools
         {
             if (string.IsNullOrWhiteSpace(telephoneNumberString))
                 return null;
-            string url = "http://localhost:9081/tools/search/telephone?searchQuery="
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/tools/search/telephone?searchQuery="
                          + Uri.EscapeDataString(telephoneNumberString);
             HttpResponseMessage response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
@@ -37,7 +38,7 @@ namespace phoenix_prototype.tools
         {
             if (string.IsNullOrWhiteSpace(usernameString))
                 return null;
-            string url = "http://localhost:9081/tools/search/username?searchQuery="
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/tools/search/username?searchQuery="
                          + Uri.EscapeDataString(usernameString) + "&includeHistory=" + includeHistory.ToString();
             HttpResponseMessage response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
@@ -52,7 +53,7 @@ namespace phoenix_prototype.tools
 
         public async Task <List<OverrideEntry>> OverridesQuery()
         {
-            string url = "http://localhost:9081/override/all";
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/override/all";
             HttpResponseMessage response = await httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
             string result = await response.Content.ReadAsStringAsync();
@@ -65,7 +66,7 @@ namespace phoenix_prototype.tools
 
         public async Task AddOverride(string userId, string propertyName, string value)
         {
-            string url = "http://localhost:9081/override/add";
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/override/add";
             var overrideDataRequest = new OverrideDataRequest();
             overrideDataRequest.data = new OverrideData();
             overrideDataRequest.userId = userId;
@@ -77,7 +78,7 @@ namespace phoenix_prototype.tools
 
         public async Task DeleteOverride(string userid, string propertyName)
         {
-            string url = "http://localhost:9081/override/remove?userId=" + userid  + "&field=" + propertyName;
+            string url = ConfigurationManager.Settings.ClientServiceEndpoint + "/override/remove?userId=" + userid  + "&field=" + propertyName;
             HttpResponseMessage response = await httpClient.DeleteAsync(url);
             response.EnsureSuccessStatusCode();
         }
