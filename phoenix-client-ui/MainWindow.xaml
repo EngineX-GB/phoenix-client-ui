@@ -235,7 +235,7 @@
             <MenuItem Header="Market">
                 <MenuItem Header="Load Assets: London" Click="LoadMarketData_LondonRegion_Click"/>
                 <MenuItem Header="Load Assets By Region" Click="MarketLoadRegionDialog_Click"/>
-                <MenuItem Header="Load Assets For All Regions" Click="LoadMarketData_AllRegions_Click" IsEnabled="False"/>
+                <MenuItem Header="Load Assets For All Regions" Click="LoadMarketData_AllRegions_Click"/>
                 <MenuItem Header="Load Preview Data"/>
                 <Separator />
                 <MenuItem Header="Load Ratings For Today" Click="LoadRatingsForToday_Click"/>
@@ -246,7 +246,7 @@
 
             <MenuItem Header="Analytics">
                 <MenuItem Header="Refresh Analytics Data" Click="RefreshAllAnalyticsData_Click" />
-                <MenuItem Header="Refresh for given Asset(s)" IsEnabled="False" />
+                <MenuItem Header="Refresh for given Asset(s)" Click="OpenGenericLoadDialog_Analytics_Click" />
             </MenuItem>
 
             <MenuItem Header="Tools">

@@ -1,4 +1,5 @@
-﻿using phoenix_prototype.config;
+﻿using phoenix_prototype.analytics;
+using phoenix_prototype.config;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,8 +27,10 @@ namespace phoenix_prototype
     public partial class search : Window
     {
         private RatingsLoadController ratingsLoadController = new RatingsLoadController();
+        private AnalyticsController analyticsController = new AnalyticsController();
 
         private WindowConfig windowConfig { get; set; } = new WindowConfig();
+
 
         private readonly AppDataService _data;
 
@@ -327,6 +330,39 @@ namespace phoenix_prototype
             }
         }
 
+
+        private async void UpdateAnalytics_Click(object sender, RoutedEventArgs e)
+        {
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+            if (analyticsController != null && userIdList.Count > 0)
+            {
+                var dialog = new AnalyticsProgressDialog();
+                dialog.Owner = this;
+                try
+                {
+                    dialog.Show();
+                    await analyticsController.RefreshAnalyticsByUser(userIdList);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error refreshing analytics: {ex.Message}",
+                        "Analytics Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+                finally
+                {
+                    // Always close the dialog, even if the REST call fails
+                    dialog.Close();
+                }
+            }
+        }
 
 
         private void LockButton_Click(object sender, RoutedEventArgs e)

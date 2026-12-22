@@ -1,4 +1,5 @@
-﻿using phoenix_prototype.model;
+﻿using phoenix_prototype.analytics;
+using phoenix_prototype.model;
 using phoenix_prototype.tools;
 using System;
 using System.Collections.Generic;
@@ -27,6 +28,8 @@ namespace phoenix_prototype.loader
         public ObservableCollection<SelectedUser> SelectedUserEntries { get; set; } = new ObservableCollection<SelectedUser>();
 
         private RatingsLoadController ratingsLoadController = new RatingsLoadController();
+
+        private AnalyticsController analyticsController = new AnalyticsController();
 
         private SelectedUser? User;
 
@@ -70,7 +73,7 @@ namespace phoenix_prototype.loader
             }
             else
             {
-                this.Title = "Load";
+                this.Title = "Refresh Analytics";
                 IsGlobalCheckBox.Visibility = Visibility.Hidden;
             }
             DataContext = this;
@@ -117,7 +120,7 @@ namespace phoenix_prototype.loader
             FindUser();
         }
 
-        private void Load_Click(object sender, RoutedEventArgs e)
+        private async void Load_Click(object sender, RoutedEventArgs e)
         {
             // get the list of all the SelectedUser objects from the observable collection
             // then for each object, get the user Id and pass it through to the ratings controller
@@ -137,6 +140,29 @@ namespace phoenix_prototype.loader
             else if (this.loaderType == LoaderType.Feedback)
             {
                 ratingsLoadController.LoadFeedbackData(userIds, fetchAllData);
+            } 
+            else
+            {
+                var dialog = new AnalyticsProgressDialog();
+                dialog.Owner = this;
+                try
+                {
+                    dialog.Show();
+                    await analyticsController.RefreshAnalyticsByUser(userIds);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error refreshing analytics: {ex.Message}",
+                        "Analytics Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+                finally
+                {
+                    // Always close the dialog, even if the REST call fails
+                    dialog.Close();
+                }
             }
             this.Close();
         }

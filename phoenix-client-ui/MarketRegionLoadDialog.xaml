@@ -91,7 +91,7 @@
                         <ListViewItem Content="Channel Islands"
                       Padding="1"/>
 
-                        <ListViewItem Content="Yorkshire And The Humber"
+                        <ListViewItem Content="Yorkshire and The Humber"
                       Padding="1"/>
 
                     </ListView>

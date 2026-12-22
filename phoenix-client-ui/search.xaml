@@ -189,6 +189,7 @@
                 <Button Content="S" Style="{StaticResource DarkButton}" ToolTip="Fetch latest Service Reports" Click="FetchRecentServiceReport_Click"/>
                 <Button Content="S*" Style="{StaticResource DarkButton}" ToolTip="Fetch All Service Reports" Click="FetchAllServiceReport_Click"/>
                 <Button Content="◉" Style="{StaticResource DarkButton}" ToolTip="Fetch Previews" />
+                <Button Content="A" Style="{StaticResource DarkButton}" ToolTip="Update Analytics" Click="UpdateAnalytics_Click" />
 
                 <DatePicker Width="100" Height="auto" Background="#1A1A1A" Foreground="DarkGray" BorderBrush="#333333" BorderThickness="0"
                             FontSize="10">

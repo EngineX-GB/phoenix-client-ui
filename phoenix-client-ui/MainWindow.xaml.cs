@@ -364,6 +364,14 @@ namespace phoenix_prototype
             loadServiceReportsDialog.Owner = this;
         }
 
+        public void OpenGenericLoadDialog_Analytics_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.Analytics);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+
 
         public async void RefreshAllAnalyticsData_Click(object sender, RoutedEventArgs e)
         {

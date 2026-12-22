@@ -35,12 +35,12 @@ namespace phoenix_prototype
                 regionMap.Add("west midlands", "4");
                 regionMap.Add("north west", "5");
                 regionMap.Add("north east", "6");
-                regionMap.Add("yorkshire & the humber", "7");
+                regionMap.Add("yorkshire and the humber", "7");
                 regionMap.Add("east midlands", "8");
                 regionMap.Add("east of england (anglia)", "9");
                 regionMap.Add("scotland", "10");
                 regionMap.Add("wales", "11");
-                regionMap.Add("northern island", "12");
+                regionMap.Add("northern ireland", "12");
                 regionMap.Add("channel islands", "14");
 
 
@@ -52,6 +52,12 @@ namespace phoenix_prototype
 
         public bool LoadMarketDataByRegion(string region)
         {
+            if (region.Equals("all"))
+            {
+                submitDataLoad("all");
+                return true;
+
+            }
             string regionId = this.regionMap[region];
             if (regionId != null)
             {
