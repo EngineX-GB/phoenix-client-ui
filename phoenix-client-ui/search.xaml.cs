@@ -1,4 +1,5 @@
-﻿using phoenix_prototype.config;
+﻿using phoenix_prototype.analytics;
+using phoenix_prototype.config;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,8 +27,10 @@ namespace phoenix_prototype
     public partial class search : Window
     {
         private RatingsLoadController ratingsLoadController = new RatingsLoadController();
+        private AnalyticsController analyticsController = new AnalyticsController();
 
         private WindowConfig windowConfig { get; set; } = new WindowConfig();
+
 
         private readonly AppDataService _data;
 
@@ -248,10 +251,10 @@ namespace phoenix_prototype
         }
 
 
-        private void FetchRatings_Click(object sender, RoutedEventArgs e)
+        private void FetchRecentRatings_Click(object sender, RoutedEventArgs e)
         {
             // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
-            // up to date ratings data
+            // up to date ratings data (first recent page of ratings)
 
 
             List<string> userIdList = new List<string>();
@@ -263,9 +266,102 @@ namespace phoenix_prototype
 
             if (userIdList.Count > 0)
             {
-                ratingsLoadController.LoadFeedbackData(userIdList);
+                ratingsLoadController.LoadFeedbackData(userIdList, false);
             }
 
+        }
+
+
+        private void FetchAllRatings_Click(object sender, RoutedEventArgs e)
+        {
+            // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
+            // up to date ratings data (first recent page of ratings)
+
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+
+            if (userIdList.Count > 0)
+            {
+                ratingsLoadController.LoadFeedbackData(userIdList, true);
+            }
+        }
+
+
+        // service reports
+
+        private void FetchRecentServiceReport_Click(object sender, RoutedEventArgs e)
+        {
+            // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
+            // up to date servicereport data (first recent page of ratings)
+
+
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+
+            if (userIdList.Count > 0)
+            {
+                ratingsLoadController.LoadServiceReportData(userIdList, false);
+            }
+
+        }
+
+        private void FetchAllServiceReport_Click(object sender, RoutedEventArgs e)
+        {
+            // get the number of selected rows, extract the IDs, then create a request to the client service to fetch
+            // up to date servicereport data (first recent page of ratings)
+
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+            if (userIdList.Count > 0)
+            {
+                ratingsLoadController.LoadServiceReportData(userIdList, true);
+            }
+        }
+
+
+        private async void UpdateAnalytics_Click(object sender, RoutedEventArgs e)
+        {
+            List<string> userIdList = new List<string>();
+            var selectedUsers = DataGridSearch.SelectedItems.Cast<SearchEntry>().ToList();
+            foreach (var user in selectedUsers)
+            {
+                userIdList.Add(user.UserId);
+            }
+            if (analyticsController != null && userIdList.Count > 0)
+            {
+                var dialog = new AnalyticsProgressDialog();
+                dialog.Owner = this;
+                try
+                {
+                    dialog.Show();
+                    await analyticsController.RefreshAnalyticsByUser(userIdList);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error refreshing analytics: {ex.Message}",
+                        "Analytics Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+                finally
+                {
+                    // Always close the dialog, even if the REST call fails
+                    dialog.Close();
+                }
+            }
         }
 
 

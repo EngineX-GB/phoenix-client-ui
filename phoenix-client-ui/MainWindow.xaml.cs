@@ -1,5 +1,8 @@
 ﻿using Microsoft.Win32;
+using phoenix_prototype.analytics;
 using phoenix_prototype.config;
+using phoenix_prototype.loader;
+using phoenix_prototype.tools;
 using System.CodeDom;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -40,6 +43,10 @@ namespace phoenix_prototype
 
         // market controller for loading regions
         private MarketLoadController marketLoadController = new MarketLoadController();
+
+        private AnalyticsController analyticsController = new AnalyticsController();
+
+        private RatingsLoadController ratingsLoadController = new RatingsLoadController();
 
         private Rect _restoreBounds;
 
@@ -153,6 +160,21 @@ namespace phoenix_prototype
             this.Close();
         }
 
+
+        private void TelephoneNumberSearch_Click(object sender, RoutedEventArgs e)
+        {
+            TelephoneNumberSearch telephoneNumberSearchDialog = new TelephoneNumberSearch();
+            telephoneNumberSearchDialog.Owner = this;
+            telephoneNumberSearchDialog.ShowDialog();
+        }
+
+        private void UsernameSearch_Click(object sender, RoutedEventArgs e)
+        {
+            UsernameSearch usernameSearchDialog = new UsernameSearch();
+            usernameSearchDialog.Owner = this;
+            usernameSearchDialog.ShowDialog();
+        }
+
         private void LoadMarketData_LondonRegion_Click(object sender, RoutedEventArgs e)
         {
             if (this.marketLoadController != null) {
@@ -168,6 +190,21 @@ namespace phoenix_prototype
             }
         }
 
+        private void LoadRatingsForToday_Click(object sender, RoutedEventArgs args)
+        {
+            if (this.ratingsLoadController != null)
+            {
+                ratingsLoadController.submitTodaysRatingsReportsLoad();
+            }
+        }
+
+        private void LoadServiceReportsForToday_Click(object sender, RoutedEventArgs args)
+        {
+            if (this.ratingsLoadController != null)
+            {
+                ratingsLoadController.submitTodaysServiceReportsLoad();
+            }
+        }
 
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e) {
             if (e.LeftButton == MouseButtonState.Pressed)
@@ -313,12 +350,72 @@ namespace phoenix_prototype
             emailAccountDialog.ShowDialog();
         }
 
+        public void OpenGenericLoadDialog_ServiceReports_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.ServiceReports);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+        public void OpenGenericLoadDialog_Ratings_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.Feedback);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+        public void OpenGenericLoadDialog_Analytics_Click(object sender, RoutedEventArgs e)
+        {
+            var loadServiceReportsDialog = new GenericLoaderDialog(LoaderType.Analytics);
+            loadServiceReportsDialog.ShowDialog();
+            loadServiceReportsDialog.Owner = this;
+        }
+
+
+
+        public async void RefreshAllAnalyticsData_Click(object sender, RoutedEventArgs e)
+        {
+            // show the dialog for testing purposes
+            var dialog = new AnalyticsProgressDialog();
+            dialog.Owner = this;
+            try
+            {
+                dialog.Show();
+                await analyticsController.RefreshAllAnalytics();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error refreshing analytics: {ex.Message}",
+                    "Analytics Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                // Always close the dialog, even if the REST call fails
+                dialog.Close();
+            }
+
+        }
+
+        public void ToggleSafeMode_Click(object sender, RoutedEventArgs e)
+        {
+            //TODO: Program this 2026-12-17
+        }
 
         public void MarketLoadRegionDialog_Click(object sender, RoutedEventArgs e)
         {
             var marketLoadRegionDialog = new MarketRegionLoadDialog(this.marketLoadController);
             marketLoadRegionDialog.Owner = this;
             marketLoadRegionDialog.ShowDialog();
+        }
+
+        public void ViewOverrides_Click(object sender, RoutedEventArgs e)
+        {
+            var overrideViewer = new OverrideViewer();
+            overrideViewer.Owner = this;
+            overrideViewer.ShowDialog();
         }
 
         public void ImportLayoutDialog_Click(object sender, RoutedEventArgs e)

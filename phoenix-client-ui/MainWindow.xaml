@@ -61,7 +61,7 @@
                                Placement="Bottom"
                                AllowsTransparency="True"
                                Focusable="False"
-                               IsOpen="{TemplateBinding IsSubmenuOpen}">        
+                               IsOpen="{TemplateBinding IsSubmenuOpen}">
                                 <Border Background="Transparent" Padding="4">
                                     <Border.Effect>
                                         <DropShadowEffect Color="Black"
@@ -82,6 +82,7 @@
 
                         </Grid>
 
+
                         <ControlTemplate.Triggers>
 
                             <Trigger Property="Role" Value="SubmenuItem">
@@ -97,6 +98,11 @@
                             <!-- Dropdown open -->
                             <Trigger Property="IsSubmenuOpen" Value="True">
                                 <Setter TargetName="Border" Property="Background" Value="#444"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="HeaderPresenter" Property="TextElement.Foreground" Value="#777777"/>
+                                <Setter TargetName="Border" Property="Background" Value="#222222"/>
                             </Trigger>
 
                         </ControlTemplate.Triggers>
@@ -232,14 +238,26 @@
                 <MenuItem Header="Load Assets For All Regions" Click="LoadMarketData_AllRegions_Click"/>
                 <MenuItem Header="Load Preview Data"/>
                 <Separator />
-                <MenuItem Header="Load Ratings"/>
-                <MenuItem Header="Load Service Reports"/>
+                <MenuItem Header="Load Ratings For Today" Click="LoadRatingsForToday_Click"/>
+                <MenuItem Header="Load Ratings By User" Click="OpenGenericLoadDialog_Ratings_Click"/>
+                <MenuItem Header="Load Service Reports For Today" Click="LoadServiceReportsForToday_Click"/>
+                <MenuItem Header="Load Service Reports By User" Click="OpenGenericLoadDialog_ServiceReports_Click"/>
             </MenuItem>
 
             <MenuItem Header="Analytics">
-                <MenuItem Header="Refresh Analytics Data" />
+                <MenuItem Header="Refresh Analytics Data" Click="RefreshAllAnalyticsData_Click" />
+                <MenuItem Header="Refresh for given Asset(s)" Click="OpenGenericLoadDialog_Analytics_Click" />
             </MenuItem>
 
+            <MenuItem Header="Tools">
+                <MenuItem Header="Search Telephone Number" Click="TelephoneNumberSearch_Click" />
+                <MenuItem Header="Search Username" Click="UsernameSearch_Click" />
+                <Separator />
+                <MenuItem Header="Manage Overrides" Click="ViewOverrides_Click"/>
+                <MenuItem Header="Asset Viewer" IsEnabled="False"/>
+            </MenuItem>
+
+            
             <MenuItem Header="Communications">
                 <MenuItem Header="SMTP Settings" Click="SmtpSettings_Click" />
                 <MenuItem Header="Email Account Settings" Click="EmailAccountSettings_Click" />
@@ -397,11 +415,17 @@
                         Foreground="{Binding IngestionStatusColor}" 
                         IsEnabled="True"
                         Click="IngestionPingButton_Click"/>
+                <Button Name="btnSafeMode" Content="S-Mode" Style="{StaticResource DarkStatusButton}" ToolTip="Enable or disable Safe-Mode"
+                        Foreground="{Binding IngestionStatusColor}" 
+                        IsEnabled="True"
+                        Click="ToggleSafeMode_Click"/>
                 <Button Content="Stats" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowStatsButton_Click" IsEnabled="True"/>
                 <Button Content="Adjust" Style="{StaticResource DarkStatusButton}" ToolTip="Window Stats" Click="WindowAdjustTestButton_Click" IsEnabled="True"/>
-         
-                
-                
+                <Button Content="👤" Style="{StaticResource DarkButton}" ToolTip="Search Username" Click="UsernameSearch_Click"/>
+                <Button Content="☎" Style="{StaticResource DarkButton}" ToolTip="Search Telephone Number" Click="TelephoneNumberSearch_Click"/>
+                <Button Content="☷" Style="{StaticResource DarkButton}" ToolTip="Manage Overrides" Click="ViewOverrides_Click"/>
+                <Button Content="[A]" Style="{StaticResource DarkButton}" ToolTip="Asset Viewer"/>
+
             </StackPanel>
         </Border>
 
